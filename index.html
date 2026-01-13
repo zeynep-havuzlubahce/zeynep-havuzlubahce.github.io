@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeynep Havuzlubahçe | Dijital CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --accent: #0984e3;
+            --highlight: #00cec9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .bg-shape {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(45deg, #00cec9, #74b9ff);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+            animation: moveBlob 10s infinite alternate;
+        }
+
+        @keyframes moveBlob {
+            0% { transform: translate(-100px, -100px); }
+            100% { transform: translate(100px, 100px); }
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            width: 100%;
+            max-width: 900px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            animation: slideIn 1s ease-out;
+        }
+
+        .sidebar {
+            background: linear-gradient(to bottom, #2d3436, #000000);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-frame {
+            width: 140px;
+            height: 140px;
+            padding: 5px;
+            border: 2px dashed var(--highlight);
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Righteous', cursive;
+            font-size: 48px;
+            color: white;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+
+        .name { font-size: 24px; font-weight: 700; margin-bottom: 5px; line-height: 1.2; }
+        .role { color: var(--highlight); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 30px; }
+
+        .contact-list { width: 100%; text-align: left; }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #dfe6e9;
+            transition: 0.3s;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .contact-item:hover { background: rgba(255,255,255,0.1); color: var(--highlight); }
+        .contact-item i { font-size: 18px; color: var(--highlight); width: 25px; text-align: center; }
+
+        .content { padding: 40px; overflow-y: auto; }
+
+        .header-title {
+            font-size: 28px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .header-badge {
+            background: #dfe6e9;
+            color: var(--text-dark);
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .section-box { margin-bottom: 30px; }
+        .sec-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            border-bottom: 2px solid #dfe6e9;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sec-title i { background: #e3f2fd; padding: 8px; border-radius: 8px; font-size: 16px; }
+
+        .grid-skills { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-tag {
+            background: #fff;
+            border: 1px solid #b2bec3;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .skill-tag i { color: var(--accent); }
+        .skill-tag:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+
+        .exp-item {
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .exp-icon {
+            width: 40px;
+            height: 40px;
+            background: #e3f2fd;
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .card { grid-template-columns: 1fr; max-width: 500px; }
+            .sidebar { padding: 30px 20px; }
+            .bg-shape { display: none; }
+        }
+
+        @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-shape"></div>
+
+    <div class="card">
+        <div class="sidebar">
+            <div class="avatar-frame">
+                <div class="avatar">ZH</div>
+            </div>
+            <h1 class="name">Zeynep<br>Havuzlubahçe</h1>
+            <p class="role">Hasta ve Yaşlı Hizmetleri</p>
+            
+            <div style="width: 50px; height: 3px; background: var(--highlight); margin: 20px 0;"></div>
+
+            <div class="contact-list">
+                <div class="contact-item">
+                    <i class="fas fa-school"></i>
+                    <div>
+                        <strong>Okul</strong><br>
+                        Havuzlubahçe MTAL
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Konum</strong><br>
+                        Adana, Türkiye
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>E-posta</strong><br>
+                        zeynep@email.com
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: auto; display: flex; gap: 15px;">
+                <a href="#" style="color:white; font-size: 20px;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color:white; font-size: 20px;"><i class="fab fa-twitter"></i></a>
+                <a href="#" style="color:white; font-size: 20px;"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="header-title">
+                Profil Özeti <span class="header-badge">12. Sınıf</span>
+            </div>
+            <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 30px;">
+                <i class="fas fa-quote-left" style="color: var(--accent); margin-right: 5px;"></i>
+                Sağlık sektöründe profesyonel bir kariyere adım atan, insan ilişkileri kuvvetli ve bakım hizmetlerinde titiz çalışan bir öğrenciyim.
+            </p>
+
+            <div class="section-box">
+                <div class="sec-title"><i class="fas fa-briefcase-medical"></i> Yetkinlikler</div>
+                <div class="grid-skills">
+                    <div class="skill-tag"><i class="fas fa-heartbeat"></i> İlk Yardım</div>
+                    <div class="skill-tag"><i class="fas fa-procedures"></i> Hasta Bakımı</div>
+                    <div class="skill-tag"><i class="fas fa-user-nurse"></i> Kişisel Hijyen</div>
+                    <div class="skill-tag"><i class="fas fa-syringe"></i> Tıbbi Uygulamalar</div>
+                    <div class="skill-tag"><i class="fas fa-comments"></i> Empati & İletişim</div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="sec-title"><i class="fas fa-star"></i> Projeler & Başarılar</div>
+                
+                <div class="exp-item">
+                    <div class="exp-icon"><i class="fas fa-hands-helping"></i></div>
+                    <div>
+                        <strong style="color: var(--text-dark);">Yaşlılara Saygı Haftası</strong>
+                        <p style="font-size: 13px; color: var(--text-light);">Organizasyon Liderliği ve Saha Çalışması</p>
+                    </div>
+                </div>
+
+                <div class="exp-item">
+                    <div class="exp-icon"><i class="fas fa-file-medical-alt"></i></div>
+                    <div>
+                        <strong style="color: var(--text-dark);">Okul Sağlık Taraması</strong>
+                        <p style="font-size: 13px; color: var(--text-light);">Gönüllü Asistanlık ve Kayıt Tutma</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box" style="margin-bottom: 0;">
+                <div class="sec-title"><i class="fas fa-gamepad"></i> Hobiler</div>
+                <div class="grid-skills">
+                    <div class="skill-tag"><i class="fas fa-book-open"></i> Kitap Okuma</div>
+                    <div class="skill-tag"><i class="fas fa-camera-retro"></i> Fotoğrafçılık</div>
+                    <div class="skill-tag"><i class="fas fa-plane"></i> Seyahat</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
